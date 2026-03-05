@@ -1,0 +1,34 @@
+-- shared/src/commonMain/sqldelight/com/yourpackage/db/Book.sq
+
+CREATE TABLE book (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    description TEXT,
+    imageUrl TEXT,
+    languages TEXT,       -- store as JSON string or comma-separated
+    authors TEXT,         -- store as JSON string or comma-separated
+    firstPublishYear TEXT,
+    ratingsAverage REAL,
+    ratingsCount INTEGER,
+    numPagesMedian INTEGER,
+    numEditions INTEGER NOT NULL
+);
+
+-- Upsert a book: insert or replace existing row with same id
+upsertBook:
+INSERT OR REPLACE INTO book(
+    id, title, description, imageUrl, languages, authors, firstPublishYear,
+    ratingsAverage, ratingsCount, numPagesMedian, numEditions
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+-- Select all books
+getFavoriteBooks:
+SELECT * FROM book;
+
+-- Select book by id
+getFavoriteBook:
+SELECT * FROM book WHERE id = ?;
+
+-- Delete book by id
+deleteFavoriteBook:
+DELETE FROM book WHERE id = ?;
